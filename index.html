@@ -1,27 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar" dir="rtl">
 <head>
-    <title>جاري التحميل...</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TITAN CLINIC | جاري التحميل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { background: #0f172a; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-        .loader { border: 4px solid #1e293b; border-top: 4px solid #0284c7; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #1e293b;
+            border-top: 5px solid #0284c7;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .brand {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0284c7;
+            letter-spacing: 2px;
+        }
     </style>
 </head>
 <body>
+
     <div class="loader"></div>
+    <div class="brand">TITAN CLINIC</div>
+    <p style="color: #94a3b8; margin-top: 10px;">جاري فحص الصلاحيات...</p>
 
     <script type="module">
+        // استيراد Firebase من المسار الصحيح
         import { auth } from './assets/js/firebase.js';
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-auth.js";
 
+        // مراقب حالة المستخدم
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                window.location.href = './pages/dashboard.html';
+                // لو مسجل دخول، حوله للوحة التحكم
+                window.location.replace("pages/dashboard.html");
             } else {
-                window.location.href = './pages/login.html';
+                // لو مش مسجل، حوله لصفحة الدخول
+                window.location.replace("pages/login.html");
             }
         });
+
+        // حماية في حال تأخر رد Firebase (Timeout)
+        setTimeout(() => {
+            console.warn("تأخر رد Firebase، يرجى التأكد من إعدادات الـ Authorized Domains.");
+        }, 5000);
     </script>
 </body>
 </html>
