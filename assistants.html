@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعدين | TITAN CLINIC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">TITAN CLINIC</div>
+        <nav>
+            <a href="dashboard.html">🏠 الرئيسية</a>
+            <a href="patients.html">👥 المرضى</a>
+            <a href="reports.html">📊 التقارير</a>
+            <a href="assistants.html" class="active">🧑‍💼 المساعدين</a>
+            <a href="archive.html">📁 الأرشيف</a>
+            <a href="settings.html">⚙️ الإعدادات</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <div class="header fade-in">
+            <h1>إدارة المساعدين</h1>
+            <button class="btn-primary" onclick="document.getElementById('addModal').style.display='flex'">+ إضافة مساعد</button>
+        </div>
+
+        <div class="stats-grid" id="assistantList">
+            </div>
+    </main>
+
+    <div id="addModal" class="stat-card" style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:100; width:400px; padding:30px;">
+        <h3>بيانات المساعد الجديد</h3>
+        <input type="text" id="astName" placeholder="الاسم بالكامل" style="width:100%; margin:10px 0; padding:10px;">
+        <input type="email" id="astEmail" placeholder="البريد الإلكتروني" style="width:100%; margin:10px 0; padding:10px;">
+        <button class="btn-primary" id="saveAstBtn" style="width:100%;">حفظ البيانات</button>
+        <button onclick="this.parentElement.style.display='none'" style="background:none; color:var(--text-muted); border:none; width:100%; margin-top:10px; cursor:pointer;">إلغاء</button>
+    </div>
+
+    <script type="module">
+        import { checkAuth } from '../assets/js/auth.js';
+        checkAuth();
+    </script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>

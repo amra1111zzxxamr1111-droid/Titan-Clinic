@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم | TITAN CLINIC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">TITAN CLINIC</div>
+        <nav>
+            <a href="dashboard.html" class="active">🏠 الرئيسية</a>
+            <a href="patients.html">👥 المرضى</a>
+            <a href="reports.html">📊 التقارير</a>
+            <a href="assistants.html">🧑‍💼 المساعدين</a>
+            <a href="archive.html">📁 الأرشيف</a>
+            <a href="settings.html">⚙️ الإعدادات</a>
+        </nav>
+        <button class="btn-primary" onclick="logoutUser()" style="background:#ef4444; width:80%; position:absolute; bottom:20px; right:10%;">تسجيل خروج</button>
+    </aside>
+
+    <main class="main-content">
+        <div class="header fade-in">
+            <div>
+                <h1>أهلاً بك يا دكتور 👋</h1>
+                <p style="color: var(--text-muted)">ملخص أداء العيادة اليوم</p>
+            </div>
+            <div id="clock">00:00:00</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card fade-in-up">
+                <h3>عدد المرضى اليوم</h3>
+                <p id="pCount" class="value">0</p>
+            </div>
+            <div class="stat-card fade-in-up" style="animation-delay: 0.1s;">
+                <h3>إيراد اليوم</h3>
+                <p id="dayIncome" class="value">0 <span style="font-size:1rem">ج.م</span></p>
+            </div>
+            <div class="stat-card fade-in-up" style="animation-delay: 0.2s;">
+                <h3>إيراد الشهر</h3>
+                <p id="monthIncome" class="value">0 <span style="font-size:1rem">ج.م</span></p>
+            </div>
+        </div>
+
+        <div class="stat-card fade-in-up" style="margin-top:20px; animation-delay: 0.3s;">
+            <h3>حالة الانتظار الحالية</h3>
+            <div id="waitingListMini" style="margin-top:15px;">
+                </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { db } from '../assets/js/firebase.js';
+        import { ref, onValue } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-database.js";
+        import { checkAuth } from '../assets/js/auth.js';
+        checkAuth();
+
+        // تحديث إحصائيات الداشبورد لحظياً
+        onValue(ref(db, 'patients'), (snapshot) => {
+            const data = snapshot.val() || {};
+            const count = Object.keys(data).length;
+            let total = 0;
+            Object.values(data).forEach(p => total += Number(p.price || 0));
+            document.getElementById('pCount').innerText = count;
+            document.getElementById('dayIncome').innerHTML = `${total} <span style="font-size:1rem">ج.م</span>`;
+        });
+    </script>
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>
